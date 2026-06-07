@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ruby Sun — Intern Sprint Plan</title>
+<style>
+  /* ── Reset & Base ─────────────────────────────────────────────────────── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f0f2f7;
+    color: #1a1a2e;
+    line-height: 1.6;
+  }
+
+  /* ── Layout ───────────────────────────────────────────────────────────── */
+  .page { max-width: 1080px; margin: 0 auto; padding: 40px 24px 80px; }
+
+  /* ── Header ───────────────────────────────────────────────────────────── */
+  .hero {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 60%, #0f3460 100%);
+    border-radius: 20px;
+    padding: 48px 48px 40px;
+    margin-bottom: 12px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 280px; height: 280px;
+    border-radius: 50%;
+    background: rgba(233,69,96,0.12);
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: 30%;
+    width: 340px; height: 340px;
+    border-radius: 50%;
+    background: rgba(15,52,96,0.4);
+  }
+  .hero-label {
+    display: inline-block;
+    background: rgba(233,69,96,0.2);
+    border: 1px solid rgba(233,69,96,0.5);
+    color: #e94560;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 18px;
+    position: relative; z-index: 1;
+  }
+  .hero h1 {
+    color: #fff;
+    font-size: 34px;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 10px;
+    position: relative; z-index: 1;
+  }
+  .hero h1 span { color: #e94560; }
+  .hero-sub {
+    color: rgba(255,255,255,0.65);
+    font-size: 15px;
+    margin-bottom: 28px;
+    position: relative; z-index: 1;
+  }
+  .hero-meta {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    position: relative; z-index: 1;
+  }
+  .hero-meta-item {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 10px;
+    padding: 10px 18px;
+    color: #fff;
+    font-size: 13px;
+  }
+  .hero-meta-item strong { color: #e94560; display: block; font-size: 18px; }
+
+  /* ── Section label ────────────────────────────────────────────────────── */
+  .section-header {
+    margin: 44px 0 6px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-header h2 {
+    font-size: 20px;
+    font-weight: 800;
+    color: #1a1a2e;
+  }
+  .section-header .pill {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 3px 12px;
+    border-radius: 20px;
+    background: #e94560;
+    color: #fff;
+  }
+  .section-desc {
+    color: #666;
+    font-size: 13.5px;
+    margin-bottom: 20px;
+    max-width: 740px;
+  }
+
+  /* ── Intern Role Cards ────────────────────────────────────────────────── */
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  @media (max-width: 780px) { .cards { grid-template-columns: 1fr; } }
+
+  .card {
+    background: #fff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.07);
+    display: flex;
+    flex-direction: column;
+    transition: transform .18s, box-shadow .18s;
+  }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 8px 32px rgba(0,0,0,0.12); }
+
+  .card-top {
+    padding: 22px 22px 18px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .card-icon {
+    width: 52px; height: 52px;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px;
+    flex-shrink: 0;
+  }
+  .card-title { font-size: 16px; font-weight: 800; color: #1a1a2e; }
+  .card-subtitle { font-size: 12px; color: #888; font-weight: 500; margin-top: 1px; }
+  .card-track {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 2px 10px;
+    border-radius: 20px;
+    margin-top: 6px;
+  }
+
+  .card-body { padding: 0 22px 22px; flex: 1; }
+  .card-section-title {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #aaa;
+    margin: 14px 0 8px;
+  }
+  .task-list { list-style: none; }
+  .task-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 13px;
+    color: #333;
+    padding: 5px 0;
+    border-bottom: 1px solid #f0f0f0;
+  }
+  .task-list li:last-child { border-bottom: none; }
+  .task-list li::before {
+    content: '→';
+    color: #ccc;
+    font-size: 12px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .card-deliverable {
+    background: #f8f9fc;
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-top: 14px;
+  }
+  .card-deliverable .label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #aaa;
+    margin-bottom: 6px;
+  }
+  .card-deliverable .item {
+    font-size: 12px;
+    color: #444;
+    padding: 3px 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .card-deliverable .item::before { content: '📄'; font-size: 11px; }
+
+  /* Intern color themes */
+  .intern-a .card-icon { background: #dbeafe; }
+  .intern-a .card-title { color: #1d4ed8; }
+  .intern-a .card-track { background: #dbeafe; color: #1d4ed8; }
+  .intern-a .task-list li::before { color: #3b82f6; }
+
+  .intern-b .card-icon { background: #dcfce7; }
+  .intern-b .card-title { color: #16a34a; }
+  .intern-b .card-track { background: #dcfce7; color: #16a34a; }
+  .intern-b .task-list li::before { color: #22c55e; }
+
+  .intern-c .card-icon { background: #fef9c3; }
+  .intern-c .card-title { color: #a16207; }
+  .intern-c .card-track { background: #fef9c3; color: #a16207; }
+  .intern-c .task-list li::before { color: #eab308; }
+
+  /* ── Cross-Role Note ─────────────────────────────────────────────────── */
+  .collab-note {
+    background: linear-gradient(135deg, #fff7ed, #fff);
+    border: 1px solid #fed7aa;
+    border-left: 4px solid #f97316;
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-top: 16px;
+    font-size: 13.5px;
+    color: #7c2d12;
+  }
+  .collab-note strong { color: #ea580c; }
+
+  /* ── Milestone Timeline ───────────────────────────────────────────────── */
+  .timeline { display: flex; flex-direction: column; gap: 0; }
+
+  .week-block {
+    display: grid;
+    grid-template-columns: 130px 1fr 1fr 1fr;
+    gap: 0;
+    border-radius: 0;
+    overflow: visible;
+  }
+  .week-block:first-child { border-radius: 14px 14px 0 0; }
+  .week-block:last-child  { border-radius: 0 0 14px 14px; }
+
+  .week-label {
+    padding: 20px 18px;
+    font-weight: 800;
+    font-size: 13px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-right: 1px solid rgba(0,0,0,0.06);
+  }
+  .week-label .wk { font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; opacity: .6; margin-bottom: 3px; }
+  .week-label .dates { font-size: 12px; font-weight: 500; opacity: .7; margin-top: 2px; }
+
+  .week-col {
+    padding: 18px 16px;
+    border-right: 1px solid rgba(0,0,0,0.06);
+    font-size: 12.5px;
+  }
+  .week-col:last-child { border-right: none; }
+  .week-col .intern-tag {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    opacity: .7;
+  }
+  .week-col ul { list-style: none; }
+  .week-col ul li {
+    padding: 4px 0;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    color: #333;
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .week-col ul li:last-child { border-bottom: none; }
+  .week-col ul li::before { content: '·'; color: #999; flex-shrink: 0; }
+  .done-tag {
+    display: inline-block;
+    background: #dcfce7;
+    color: #15803d;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 1px 7px;
+    border-radius: 20px;
+    margin-left: 4px;
+  }
+
+  .w1 { background: #eff6ff; }
+  .w2 { background: #f0fdf4; }
+  .w3 { background: #fefce8; }
+  .w4 { background: #fdf4ff; }
+  .week-block + .week-block { border-top: 1px solid rgba(0,0,0,0.06); }
+
+  .timeline-header {
+    display: grid;
+    grid-template-columns: 130px 1fr 1fr 1fr;
+    background: #1a1a2e;
+    border-radius: 14px 14px 0 0;
+    overflow: hidden;
+  }
+  .timeline-header div {
+    padding: 12px 16px;
+    color: rgba(255,255,255,0.7);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    border-right: 1px solid rgba(255,255,255,0.08);
+  }
+  .timeline-header div:last-child { border-right: none; }
+
+  .timeline-footer {
+    background: #e94560;
+    border-radius: 0 0 14px 14px;
+    padding: 16px 24px;
+    color: #fff;
+    font-weight: 700;
+    font-size: 14px;
+    text-align: center;
+    letter-spacing: .3px;
+  }
+
+  /* ── OKR Table ────────────────────────────────────────────────────────── */
+  .okr-wrap {
+    background: #fff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.07);
+  }
+  .okr-header {
+    background: linear-gradient(135deg, #1a1a2e, #0f3460);
+    padding: 20px 28px;
+    color: #fff;
+  }
+  .okr-header h3 { font-size: 16px; font-weight: 800; }
+  .okr-header p { font-size: 12px; color: rgba(255,255,255,0.6); margin-top: 4px; }
+
+  table.okr {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  table.okr thead tr {
+    background: #f4f6f9;
+  }
+  table.okr thead th {
+    padding: 10px 16px;
+    text-align: left;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #888;
+    border-bottom: 2px solid #e8eaf0;
+  }
+  table.okr tbody tr {
+    border-bottom: 1px solid #f0f2f7;
+    transition: background .12s;
+  }
+  table.okr tbody tr:hover { background: #fafbff; }
+  table.okr tbody tr:last-child { border-bottom: none; }
+  table.okr td {
+    padding: 12px 16px;
+    vertical-align: top;
+    color: #333;
+  }
+  .dri-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .dri-a { background: #dbeafe; color: #1d4ed8; }
+  .dri-b { background: #dcfce7; color: #16a34a; }
+  .dri-c { background: #fef9c3; color: #a16207; }
+  .dri-all { background: #f3e8ff; color: #7c3aed; }
+
+  .deadline-tag {
+    display: inline-block;
+    background: #f1f5f9;
+    color: #475569;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 6px;
+  }
+  .checkbox { font-size: 16px; }
+
+  /* ── DRI Structure Note ───────────────────────────────────────────────── */
+  .dri-box {
+    background: #fff;
+    border-radius: 14px;
+    padding: 24px 28px;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.07);
+    margin-top: 0;
+  }
+  .dri-box h4 { font-size: 14px; font-weight: 800; color: #1a1a2e; margin-bottom: 6px; }
+  .dri-box p { font-size: 13px; color: #555; line-height: 1.7; margin-bottom: 14px; }
+  .dri-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; margin-top: 14px; }
+  @media (max-width: 680px) { .dri-grid { grid-template-columns: 1fr; } }
+  .dri-item {
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .dri-item .name { font-weight: 800; font-size: 13px; margin-bottom: 4px; }
+  .dri-item .desc { font-size: 12px; color: #555; line-height: 1.5; }
+  .dri-item-a { background: #eff6ff; border-left: 3px solid #3b82f6; }
+  .dri-item-b { background: #f0fdf4; border-left: 3px solid #22c55e; }
+  .dri-item-c { background: #fefce8; border-left: 3px solid #eab308; }
+  .dri-item-a .name { color: #1d4ed8; }
+  .dri-item-b .name { color: #16a34a; }
+  .dri-item-c .name { color: #a16207; }
+
+  /* ── Tools Setup ─────────────────────────────────────────────────────── */
+  .tools-row {
+    display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px;
+  }
+  .tool-chip {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 6px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* ── Footer ──────────────────────────────────────────────────────────── */
+  .footer {
+    margin-top: 56px;
+    text-align: center;
+    color: #aaa;
+    font-size: 12px;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ── HERO ────────────────────────────────────────────────────────────── -->
+  <div class="hero">
+    <div class="hero-label">4-Week Sprint Plan</div>
+    <h1>Ruby Sun — <span>Personal IP Launch</span></h1>
+    <p class="hero-sub">
+      A structured intern sprint to establish Ruby's personal brand online —
+      building her website, activating social media channels, and securing two media interviews.
+    </p>
+    <div class="hero-meta">
+      <div class="hero-meta-item"><strong>June 6</strong>Sprint Start</div>
+      <div class="hero-meta-item"><strong>July 3</strong>Sprint End</div>
+      <div class="hero-meta-item"><strong>3</strong>Interns</div>
+      <div class="hero-meta-item"><strong>2</strong>Tracks</div>
+      <div class="hero-meta-item"><strong>2</strong>Media Interviews</div>
+    </div>
+  </div>
+
+  <!-- ── CONTEXT ─────────────────────────────────────────────────────────── -->
+  <div class="section-header" style="margin-top:36px;">
+    <h2>Project Overview</h2>
+  </div>
+  <p class="section-desc">
+    This sprint covers two parallel tracks. <strong>Track 1 — Personal IP</strong> focuses on building
+    Ruby's owned digital presence: a personal website and an active social media identity (Instagram +
+    LinkedIn). <strong>Track 2 — Media Pitch</strong> focuses on earned media: researching outlets,
+    writing pitch emails, and converting at least two contacts into confirmed interviews by end of Week 4.
+    Each intern owns a clear domain with full DRI (Directly Responsible Individual) accountability.
+  </p>
+
+  <!-- ── INTERN ROLES ─────────────────────────────────────────────────────── -->
+  <div class="section-header">
+    <h2>Intern Roles &amp; Responsibilities</h2>
+    <span class="pill">DRI Structure</span>
+  </div>
+  <p class="section-desc">
+    Roles are assigned by skill set. Intern A owns all design and technical execution; Intern B drives
+    all written content and narrative; Intern C leads media outreach and relationship management.
+    Intern B uniquely spans both tracks — their copy is needed for both the website and the pitch emails.
+  </p>
+
+  <div class="cards">
+
+    <!-- Intern A -->
+    <div class="card intern-a">
+      <div class="card-top">
+        <div class="card-icon">🎨</div>
+        <div>
+          <div class="card-title">Intern A</div>
+          <div class="card-subtitle">Design &amp; Web</div>
+          <div class="card-track">Track 1 · Personal IP</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-section-title">Core Responsibilities</div>
+        <ul class="task-list">
+          <li>Design and develop Ruby's personal website (desktop + mobile)</li>
+          <li>Build brand visual identity: color palette, typography, logo direction</li>
+          <li>Create social media visual templates for Instagram and LinkedIn</li>
+          <li>Ensure all visuals follow the Brand Story guidelines set by Intern B</li>
+        </ul>
+        <div class="card-deliverable">
+          <div class="label">4-Week Deliverables</div>
+          <div class="item">Website wireframe (Week 1)</div>
+          <div class="item">Brand style guide (Week 1–2)</div>
+          <div class="item">Finished website — live (Week 4)</div>
+          <div class="item">Social visual templates ×2 (Week 2)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Intern B -->
+    <div class="card intern-b">
+      <div class="card-top">
+        <div class="card-icon">✍️</div>
+        <div>
+          <div class="card-title">Intern B</div>
+          <div class="card-subtitle">Content &amp; Copy</div>
+          <div class="card-track">Track 1 + 2 · Both Tracks</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-section-title">Core Responsibilities</div>
+        <ul class="task-list">
+          <li>Define brand narrative: 3 core keywords, tone of voice, audience personas</li>
+          <li>Write website copy (Hero, About, Bio sections)</li>
+          <li>Build a 2-week social media content calendar (themes, formats, times)</li>
+          <li>Write pitch email drafts and follow-up templates for media outreach</li>
+        </ul>
+        <div class="card-deliverable">
+          <div class="label">4-Week Deliverables</div>
+          <div class="item">Brand Story One-Pager (Week 2)</div>
+          <div class="item">Website copy — all sections (Week 2)</div>
+          <div class="item">2-week content calendar (Week 2)</div>
+          <div class="item">Pitch email drafts ×2 + follow-up template (Week 2–3)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Intern C -->
+    <div class="card intern-c">
+      <div class="card-top">
+        <div class="card-icon">📡</div>
+        <div>
+          <div class="card-title">Intern C</div>
+          <div class="card-subtitle">Media &amp; PR</div>
+          <div class="card-track">Track 2 · Media Pitch</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-section-title">Core Responsibilities</div>
+        <ul class="task-list">
+          <li>Research and compile target media list (vertical + general press, ≥15 contacts)</li>
+          <li>Verify all contact emails, LinkedIn profiles, and editorial focus areas</li>
+          <li>Execute pitch outreach using copy from Intern B; track all replies</li>
+          <li>Manage follow-up cadence and coordinate interview logistics</li>
+        </ul>
+        <div class="card-deliverable">
+          <div class="label">4-Week Deliverables</div>
+          <div class="item">Media contact sheet ≥15 entries (Week 1–2)</div>
+          <div class="item">Pitch emails sent ×2 (Week 2–3)</div>
+          <div class="item">Follow-up log with status (Week 3–4)</div>
+          <div class="item">2 confirmed interviews (Week 4)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="collab-note" style="margin-top:18px;">
+    <strong>⚡ Cross-Role Dependency Note:</strong>
+    Intern B's brand keywords and tone of voice (due June 10) are a hard dependency for both Intern A
+    (visual direction) and Intern C (pitch angle). All three should align in the Week 1 sync before
+    proceeding to production work.
+  </div>
+
+  <!-- ── DRI STRUCTURE ────────────────────────────────────────────────────── -->
+  <div class="section-header">
+    <h2>DRI Structure &amp; Reporting Lines</h2>
+  </div>
+  <div class="dri-box">
+    <h4>What is DRI?</h4>
+    <p>
+      DRI stands for <em>Directly Responsible Individual</em> — one person who is the final decision-maker
+      and accountable owner for each deliverable. Having a clear DRI prevents ambiguity about who moves
+      things forward. Everyone collaborates, but only one person is on the hook.
+    </p>
+    <p>
+      <strong>Reporting lines:</strong> All three interns report to <strong>Connie</strong> (team lead).
+      Weekly status updates are submitted every Friday. Blockers should be flagged in Slack immediately —
+      not held for the weekly sync.
+    </p>
+    <div class="dri-grid">
+      <div class="dri-item dri-item-a">
+        <div class="name">🎨 Intern A — DRI: Visual</div>
+        <div class="desc">Owns all design files, website build, and brand visual system. Final say on aesthetics.</div>
+      </div>
+      <div class="dri-item dri-item-b">
+        <div class="name">✍️ Intern B — DRI: Narrative + Copy</div>
+        <div class="desc">Owns brand story, all written content, and pitch copy. First to complete for others to unblock.</div>
+      </div>
+      <div class="dri-item dri-item-c">
+        <div class="name">📡 Intern C — DRI: Media Outreach</div>
+        <div class="desc">Owns the media pipeline end-to-end: list building → outreach → follow-up → interview confirmed.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── TOOLS SETUP ──────────────────────────────────────────────────────── -->
+  <div class="section-header" style="margin-top:32px;">
+    <h2>Collaboration Tools</h2>
+  </div>
+  <p class="section-desc">
+    All tools and folder access should be confirmed by <strong>June 8</strong>. Intern A manages the design
+    file structure; Intern B owns the content docs; Intern C owns the media spreadsheet. Connie holds admin
+    access to all tools.
+  </p>
+  <div class="tools-row">
+    <div class="tool-chip">📋 Notion — Project hub &amp; OKR tracking</div>
+    <div class="tool-chip">📁 Google Drive — Shared file storage</div>
+    <div class="tool-chip">💬 Slack — Async comms &amp; blocker alerts</div>
+    <div class="tool-chip">🎨 Figma — Design files (Intern A leads)</div>
+    <div class="tool-chip">📊 Google Sheets — Media contact list</div>
+  </div>
+
+  <!-- ── 4-WEEK MILESTONE ─────────────────────────────────────────────────── -->
+  <div class="section-header">
+    <h2>4-Week Milestone Timeline</h2>
+    <span class="pill">Sprint Tracker</span>
+  </div>
+  <p class="section-desc">
+    Each week builds on the last. Week 1 is all about foundations — brand clarity, media research, and
+    wireframes. By Week 4 the website is live, social is running, and both interviews are confirmed or complete.
+  </p>
+
+  <div class="timeline">
+    <div class="timeline-header">
+      <div>Week</div>
+      <div>🎨 Intern A — Design/Web</div>
+      <div>✍️ Intern B — Content/Copy</div>
+      <div>📡 Intern C — Media/PR</div>
+    </div>
+
+    <div class="week-block w1">
+      <div class="week-label">
+        <div class="wk">Week 1</div>
+        June 6–13
+        <div class="dates">🔄 In Progress</div>
+      </div>
+      <div class="week-col">
+        <div class="intern-tag">Design/Web</div>
+        <ul>
+          <li>Website wireframe (desktop + mobile)</li>
+          <li>Brand style guide draft: color, type, logo direction</li>
+          <li>Align on visual tone after Intern B's keyword delivery</li>
+        </ul>
+      </div>
+      <div class="week-col">
+        <div class="intern-tag">Content/Copy</div>
+        <ul>
+          <li>Define 3 brand keywords + 2 audience personas</li>
+          <li>Hero copy and About Me first draft</li>
+          <li>Confirm 2 pitch angles for media outreach</li>
+        </ul>
+      </div>
+      <div class="week-col">
+        <div class="intern-tag">Media/PR</div>
+        <ul>
+          <li>Build media list ≥10 entries</li>
+          <li>Verify all emails + LinkedIn handles</li>
+          <li>Research editorial focus of each outlet</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="week-block w2">
+      <div class="week-label">
+        <div class="wk">Week 2</div>
+        June 14–20
+        <div class="dates">⏳ Pending</div>
+      </div>
+      <div class="week-col">
+        <div class="intern-tag">Design/Web</div>
+        <ul>
+          <li>Homepage design — high-fidelity mockup</li>
+          <li>Social visual templates ×2 (Instagram + LinkedIn)</li>
+          <li>Begin website development</li>
+        </ul>
+      </div>
+      <div class="week-col">
+        <div class="intern-tag">Content/Copy</div>
+        <ul>
+          <li>Brand Story One-Pager — final version</li>
+          <li>2-week content calendar (theme, format, publish time)</li>
+          <li>Pitch email drafts ×2 — ready for Intern C to send</li>
+        </ul>
+      </div>
+      <div class="week-col">
+        <div class="intern-tag">Media/PR</div>
+        <ul>
+          <li>Expand media list to ≥15 contacts</li>
+          <li>Send Pitch Email #1</li>
+          <li>Log all sent emails in tracking sheet</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="week-block w3">
+      <div class="week-label">
+        <div class="wk">Week 3</div>
+        June 21–27
+        <div class="dates">⏳ Pending</div>
+      </div>
+      <div class="week-col">
+        <div class="intern-tag">Design/Web</div>
+        <ul>
+          <li>Website development complete — internal review</li>
+          <li>Social accounts visual setup live</li>
+          <li>Revisions based on Ruby's feedback</li>
+        </ul>
+      </div>
+      <div class="week-col">
+        <div class="intern-tag">Content/Copy</div>
+        <ul>
+          <li>Begin executing content calendar — publish ×4 posts</li>
+          <li>Write follow-up email templates</li>
+          <li>Coordinate interview talking points if needed</li>
+        </ul>
+      </div>
+      <div class="week-col">
+        <div class="intern-tag">Media/PR</div>
+        <ul>
+          <li>Send Pitch Email #2</li>
+          <li>Execute Follow-Up #1 on Email #1</li>
+          <li>Confirm ≥1 interview intent in writing</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="week-block w4">
+      <div class="week-label">
+        <div class="wk">Week 4</div>
+        June 28–July 3
+        <div class="dates">⏳ Pending</div>
+      </div>
+      <div class="week-col">
+        <div class="intern-tag">Design/Web</div>
+        <ul>
+          <li>Website live — final QA pass <span class="done-tag">Target ✅</span></li>
+          <li>Archive all design files in Drive</li>
+          <li>Document site structure for Ruby's reference</li>
+        </ul>
+      </div>
+      <div class="week-col">
+        <div class="intern-tag">Content/Copy</div>
+        <ul>
+          <li>2-week social content fully published <span class="done-tag">Target ✅</span></li>
+          <li>Draft interview prep notes if needed</li>
+          <li>Sprint retrospective — content performance summary</li>
+        </ul>
+      </div>
+      <div class="week-col">
+        <div class="intern-tag">Media/PR</div>
+        <ul>
+          <li>2 media interviews confirmed or completed <span class="done-tag">Target ✅</span></li>
+          <li>Transcribe / archive interview content</li>
+          <li>Media coverage report to team</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline-footer">
+      🏁 &nbsp; Sprint Goal: Personal Website Live · Social Channels Active · 2 Media Interviews Secured
+    </div>
+  </div>
+
+  <!-- ── WEEK 1 OKR ────────────────────────────────────────────────────────── -->
+  <div class="section-header">
+    <h2>Week 1 OKR Card</h2>
+    <span class="pill">June 6–13</span>
+  </div>
+  <p class="section-desc">
+    This card defines the exact tasks and deliverables for the first week. Each intern should come to
+    the kick-off meeting having already started thinking about their assigned items. All tasks below
+    must be completed by <strong>Friday, June 13</strong>.
+  </p>
+
+  <div class="okr-wrap">
+    <div class="okr-header">
+      <h3>Week 1 Key Results — June 6–13, 2026</h3>
+      <p>Meeting Lead: Connie &nbsp;·&nbsp; Next Sync: TBD &nbsp;·&nbsp; Status updates due every Friday</p>
+    </div>
+    <table class="okr">
+      <thead>
+        <tr>
+          <th>DRI</th>
+          <th>Task / Key Result</th>
+          <th>Deadline</th>
+          <th>Deliverable</th>
+          <th>Done</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="dri-badge dri-a">🎨 Intern A</span></td>
+          <td>Complete website wireframe — desktop and mobile views</td>
+          <td><span class="deadline-tag">June 10</span></td>
+          <td>Figma link or PDF wireframe</td>
+          <td class="checkbox">☐</td>
+        </tr>
+        <tr>
+          <td><span class="dri-badge dri-a">🎨 Intern A</span></td>
+          <td>Draft brand style guide: color palette, typeface, logo direction</td>
+          <td><span class="deadline-tag">June 13</span></td>
+          <td>Style guide doc (1–2 pages)</td>
+          <td class="checkbox">☐</td>
+        </tr>
+        <tr>
+          <td><span class="dri-badge dri-b">✍️ Intern B</span></td>
+          <td>Define 3 brand keywords + 2 target audience personas with emotional touchpoints</td>
+          <td><span class="deadline-tag">June 10</span></td>
+          <td>Brand brief — 1 page</td>
+          <td class="checkbox">☐</td>
+        </tr>
+        <tr>
+          <td><span class="dri-badge dri-b">✍️ Intern B</span></td>
+          <td>Write Hero headline copy and About Me first draft for the website</td>
+          <td><span class="deadline-tag">June 13</span></td>
+          <td>Google Doc — copy draft</td>
+          <td class="checkbox">☐</td>
+        </tr>
+        <tr>
+          <td><span class="dri-badge dri-b">✍️ Intern B</span></td>
+          <td>Confirm 2 pitch angles and core story hook for media outreach</td>
+          <td><span class="deadline-tag">June 13</span></td>
+          <td>Pitch angle brief — shared with Intern C</td>
+          <td class="checkbox">☐</td>
+        </tr>
+        <tr>
+          <td><span class="dri-badge dri-c">📡 Intern C</span></td>
+          <td>Compile media contact list with ≥10 entries (vertical + general press)</td>
+          <td><span class="deadline-tag">June 10</span></td>
+          <td>Google Sheet — media list</td>
+          <td class="checkbox">☐</td>
+        </tr>
+        <tr>
+          <td><span class="dri-badge dri-c">📡 Intern C</span></td>
+          <td>Verify all contact emails and LinkedIn profiles; note each outlet's editorial focus</td>
+          <td><span class="deadline-tag">June 13</span></td>
+          <td>Updated contact sheet with notes</td>
+          <td class="checkbox">☐</td>
+        </tr>
+        <tr>
+          <td><span class="dri-badge dri-all">🤝 All</span></td>
+          <td>Set up collaboration tools: Notion, Google Drive, Slack — confirm all permissions</td>
+          <td><span class="deadline-tag">June 8</span></td>
+          <td>Permissions checklist — marked complete</td>
+          <td class="checkbox">☐</td>
+        </tr>
+        <tr>
+          <td><span class="dri-badge dri-all">🤝 All</span></td>
+          <td>Align on Brand Story One-Pager framework in kick-off meeting</td>
+          <td><span class="deadline-tag">June 13</span></td>
+          <td>Framework outline — 1 page draft</td>
+          <td class="checkbox">☐</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ── FOOTER ───────────────────────────────────────────────────────────── -->
+  <div class="footer">
+    Ruby Sun Personal IP Sprint · Prepared June 6, 2026 · Lead: Connie · Internal use only
+  </div>
+
+</div>
+</body>
+</html>
